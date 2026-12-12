@@ -28,12 +28,6 @@ function plantCard(p) {
   </div>`;
 }
 
-function render() {
-  document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
-    ${plantCard(plant)}
-  </div>`;
-}
-
 function startGame() {
   plant = createPlant(Math.floor(Math.random() * 3) + 1);
   log = "הצמח נזרע! בחרי איך לטפל בו";
@@ -41,9 +35,7 @@ function startGame() {
   render();
 }
 
-startGame();
-
-//ד2 
+//ד2
 
 
 function water(p) {
@@ -79,3 +71,40 @@ function fertilize(p, amount = 30) {
  p.health=Math.min(p.maxHealth,p.health+amount)
  return "הצמח קיבל דשן";
 }
+
+//ד3
+
+// בעיות אקראיות - מורידות בריאות, אבל לא מתחת ל-0
+function caterpillars(p) {
+  const damage = roll(10, 20);
+  p.health = Math.max(0, p.health - damage);
+  return `🐛 זחלים אכלו את העלים! הבריאות ירדה ב-${damage}`;
+}
+
+function heatWave(p) {
+  const damage = roll(15, 25);
+  p.health = Math.max(0, p.health - damage);
+  return `🔥 גל חום! הבריאות ירדה ב-${damage}`;
+}
+
+function nextDay(careAction) {
+  // 1. אם יש כבר תוצאה (הצמח הגיע ליעד או שהבריאות נגמרה) - יוצאים מהפונקציה
+  if (plant.height >= plant.goal || plant.health <= 0) {
+    return;
+  }
+
+  // 2. מפעילים את פעולת הטיפול שהכפתור שלח (callback)
+  log = careAction(plant);
+
+  // 3. אם הצמח עוד לא גדל, מתרחשת בעיה באקראי
+  if (plant.height < plant.goal) {
+    const problem = Math.random() < 0.7 ? caterpillars : heatWave;
+    log = log + "<br>" + problem(plant);
+  }
+
+  // 4. עולים יום ומציירים מחדש
+  day++;
+  render();
+}
+
+startGame();
