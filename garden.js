@@ -2,6 +2,7 @@
 let plant;
 let log;
 let day;
+const roll = (min, max) => {return Math.floor(Math.random() * (max - min + 1)) + min};
 
 function createPlant(choice) {
   // if: 1 חמניה, 2 עגבנייה, כל השאר גזר (return בתוך כל תנאי)
@@ -41,3 +42,40 @@ function startGame() {
 }
 
 startGame();
+
+//ד2 
+
+
+function water(p) {
+  // roll(p.power - 3, p.power + 3) - כמה הצמח גבה
+  // Math.min - מוסיפים לגובה, אבל לא מעל היעד
+  // מחזירים הודעה עם האימוג'י, השם והגידול
+  let grow =roll(p.power - 3, p.power + 3);
+
+ p.height=Math.min(p.goal, p.height+grow);
+ return `${p.emoji} ${p.name} הושקתה וגבהה ב-${grow} ס"מ`;
+
+}
+
+function sun(p) {
+  // Math.random() < 0.3 - ב-30 אחוז יש ענן, ומחזירים הודעה בלי צמיחה
+  // roll(p.power + 5, p.power * 2) - הגידול ביום שמשי
+  if(Math.random()<0.3)
+  {
+    return "יום מעונן אין צמיחה"
+  }
+    let grow =roll(p.power +5, p.power * 2);
+
+ p.height=Math.min(p.goal, p.height+grow);
+ return `☀️ ${p.emoji} ${p.name} נהנתה מיום שמשי וגבהה ב-${grow} ס"מ`;
+}
+
+function fertilize(p, amount = 30) {
+  // p.fertilizer === 0 - נגמר הדשן, מחזירים הודעה
+  // Math.min - מורידים דשן ומוסיפים בריאות, אבל לא מעל המקסימום
+  if(p.fertilizer===0)
+    return "נגמר הדשן";
+ p.fertilizer--;
+ p.health=Math.min(p.maxHealth,p.health+amount)
+ return "הצמח קיבל דשן";
+}
