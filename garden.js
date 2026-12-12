@@ -88,8 +88,8 @@ function heatWave(p) {
 }
 
 function nextDay(careAction) {
-  // 1. אם יש כבר תוצאה (הצמח הגיע ליעד או שהבריאות נגמרה) - יוצאים מהפונקציה
-  if (plant.height >= plant.goal || plant.health <= 0) {
+  // 1. אם יש כבר תוצאה - יוצאים מהפונקציה
+  if (getResult() !== null) {
     return;
   }
 
@@ -105,6 +105,19 @@ function nextDay(careAction) {
   // 4. עולים יום ומציירים מחדש
   day++;
   render();
+}
+
+//ד4
+
+function getResult() {
+  // null - אין תוצאה, "grown" - הצמח גדל, "wilted" - הצמח נבל
+  if (plant.height >= plant.goal) {
+    return "grown";
+  }
+  if (plant.health <= 0) {
+    return "wilted";
+  }
+  return null;
 }
 
 startGame();
